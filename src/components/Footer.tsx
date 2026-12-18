@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { DockAuditLogo } from "./DockAuditLogo";
 
 export function Footer() {
   return (
@@ -7,12 +7,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600/20 text-emerald-400">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
-              <span className="text-base font-bold text-white">DockAudit</span>
-            </div>
+            <DockAuditLogo dark showTagline={false} />
             <p className="text-sm text-slate-400 leading-relaxed">
               Flat-rate 3PL and parcel invoice auditing for e-commerce brands. Catch rate creep,
               DIM inflation, and phantom fees—keep 100% of every credit recovered.

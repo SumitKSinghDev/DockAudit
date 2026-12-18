@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShieldCheck, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { DockAuditLogo } from "./DockAuditLogo";
 
 const NAV_LINKS = [
   { href: "/app", label: "Audit Workspace" },
@@ -20,18 +21,8 @@ export function Navbar() {
   return (
     <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-emerald-400 shadow-sm group-hover:bg-slate-800 transition-colors">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-base font-bold tracking-tight text-slate-900 leading-none">
-              DockAudit
-            </span>
-            <span className="text-[11px] font-medium text-slate-500 mt-0.5">
-              3PL &amp; Parcel Recovery
-            </span>
-          </div>
+        <Link href="/" className="group transition-opacity hover:opacity-90">
+          <DockAuditLogo />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
