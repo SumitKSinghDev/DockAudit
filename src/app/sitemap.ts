@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/guides/shipbob-invoice-audit-checklist",
     "/guides/fedex-ups-dim-weight-errors",
     "/guides/3pl-contract-red-flags",
+    "/terms",
+    "/privacy",
+    "/refund-policy",
   ];
 
   return routes.map((route) => ({

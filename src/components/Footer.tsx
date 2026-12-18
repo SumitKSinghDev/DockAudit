@@ -101,7 +101,23 @@ export function Footer() {
 
         <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>&copy; {new Date().getFullYear()} DockAudit. Built for DTC &amp; Logistics Finance Teams.</p>
-          <p>Zero contingency fees &bull; Keep 100% of recovered credits</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/terms" className="hover:text-slate-300 transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/privacy" className="hover:text-slate-300 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/refund-policy" className="hover:text-slate-300 transition-colors">
+              Refund Policy
+            </Link>
+            <a
+              href="mailto:support@dockaudit.com"
+              className="hover:text-slate-300 transition-colors"
+            >
+              support@dockaudit.com
+            </a>
+          </div>
         </div>
       </div>
     </footer>
