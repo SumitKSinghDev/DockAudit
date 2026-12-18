@@ -52,10 +52,20 @@ export async function POST(req: Request) {
 
     const webhookUrl = process.env.LEAD_WEBHOOK_URL;
     if (webhookUrl) {
+      const summaryLine = `New DockAudit Lead: ${record.email}${
+        record.company ? ` (${record.company})` : ""
+      } via ${record.source}`;
+
+      const payload = webhookUrl.includes("discord.com/api/webhooks/")
+        ? { content: `**${summaryLine}**\n\`\`\`json\n${JSON.stringify(record, null, 2)}\n\`\`\`` }
+        : webhookUrl.includes("hooks.slack.com/")
+        ? { text: summaryLine, ...record }
+        : record;
+
       await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record),
+        body: JSON.stringify(payload),
       }).catch(() => undefined);
     }
 
