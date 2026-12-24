@@ -39,6 +39,7 @@ import {
 
 const STORAGE_RATE_CARDS_KEY = "dockaudit_rate_cards_v1";
 const STORAGE_STATUS_KEY = "dockaudit_finding_statuses_v1";
+const STORAGE_PRO_KEY = "dockaudit_pro_unlocked_v1";
 
 function WorkspaceInner() {
   const searchParams = useSearchParams();
@@ -70,6 +71,7 @@ function WorkspaceInner() {
   const [statusOverrides, setStatusOverrides] = useState<Record<string, FindingStatus>>({});
   const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
   const [demoUnlockedAllRows, setDemoUnlockedAllRows] = useState(false);
+  const [upgradedNotice, setUpgradedNotice] = useState(false);
 
   useEffect(() => {
     try {
@@ -85,6 +87,9 @@ function WorkspaceInner() {
       if (savedStatuses) {
         setStatusOverrides(JSON.parse(savedStatuses));
       }
+      if (localStorage.getItem(STORAGE_PRO_KEY) === "1") {
+        setDemoUnlockedAllRows(true);
+      }
     } catch {
       // Ignore storage read errors
     }
@@ -94,6 +99,15 @@ function WorkspaceInner() {
     if (searchParams.get("sample") === "1") {
       setInvoiceLines(buildSampleInvoiceRows());
       setFileName("november-3pl-parcel-sample.csv");
+    }
+    if (searchParams.get("upgraded") === "1") {
+      setDemoUnlockedAllRows(true);
+      setUpgradedNotice(true);
+      try {
+        localStorage.setItem(STORAGE_PRO_KEY, "1");
+      } catch {
+        // ignore
+      }
     }
   }, [searchParams]);
 
@@ -316,6 +330,27 @@ function WorkspaceInner() {
       {uploadError && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {uploadError}
+        </div>
+      )}
+
+      {upgradedNotice && (
+        <div className="no-print flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-950">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+            <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+            <div>
+              <p className="font-bold">Subscription active — Unlimited Audit Plan unlocked!</p>
+              <p className="text-emerald-800">
+                You can now upload and audit unlimited invoice rows and export full dispute packages.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setUpgradedNotice(false)}
+            className="text-xs font-semibold text-emerald-800 hover:underline cursor-pointer"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 

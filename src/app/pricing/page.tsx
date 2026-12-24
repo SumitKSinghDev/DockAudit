@@ -87,7 +87,8 @@ export default function PricingPage() {
         return;
       }
       setCheckoutNotice(
-        data.message ||
+        data.error ||
+          data.message ||
           "Payment gateway is ready for your API keys (Dodo Payments for India or Stripe). Use the Audit Workspace now in full demo mode."
       );
     } catch {
