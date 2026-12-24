@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://dockaudit.com";
+const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://dock-audit.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: "XFWcKXWOV6LNScubSc5l5rvlehiEuwEOWrK_lVkeh20",
+  },
   title: {
     default: "DockAudit — 3PL & Parcel Invoice Audit Software | Keep 100% of Refunds",
     template: "%s | DockAudit",
